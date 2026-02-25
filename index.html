@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BriefKit — Client Onboarding in 60 Seconds</title>
+<meta name="description" content="Generate beautiful, branded client onboarding questionnaires instantly. No code, no login, free forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="BriefKit — Client Onboarding in 60 Seconds">
+<meta property="og:description" content="Generate beautiful branded client questionnaires. No code. No login. Free.">
+<meta property="og:type" content="website">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#09090b;--surface:#111113;--surface2:#18181b;--surface3:#1f1f23;
+  --border:#27272a;--border-light:#3f3f46;
+  --text:#fafafa;--text2:#a1a1aa;--text3:#52525b;
+  --orange:#f97316;--orange-light:#fb923c;--orange-dim:rgba(249,115,22,.08);--orange-glow:rgba(249,115,22,.2);
+  --green:#34d399;--green-dim:rgba(52,211,153,.08);
+  --blue:#3b82f6;--blue-dim:rgba(59,130,246,.08);
+  --font:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(9,9,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(39,39,42,.5)}
+.nav-logo{font-size:20px;font-weight:900;letter-spacing:-1px}
+.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:13px;color:var(--text2);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:13px;font-weight:700;color:var(--bg);background:var(--orange);padding:8px 20px;border-radius:8px;border:none;cursor:pointer;transition:all .2s;text-decoration:none}
+.nav-cta:hover{background:var(--orange-light)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,var(--orange-glow) 0%,transparent 60%);pointer-events:none;opacity:.4}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--orange);background:var(--orange-dim);border:1px solid rgba(249,115,22,.15);padding:6px 14px;border-radius:20px;margin-bottom:24px;display:inline-block}
+.hero h1{font-size:clamp(36px,6vw,72px);font-weight:900;letter-spacing:-3px;line-height:1.05;max-width:800px;margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--orange),var(--orange-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(16px,2vw,20px);color:var(--text2);max-width:560px;line-height:1.6;margin-bottom:40px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-primary{padding:16px 36px;background:var(--orange);color:var(--bg);border:none;border-radius:12px;font-family:var(--font);font-size:16px;font-weight:800;cursor:pointer;transition:all .2s;letter-spacing:-.3px;text-decoration:none}
+.btn-primary:hover{background:var(--orange-light);transform:translateY(-2px);box-shadow:0 8px 30px var(--orange-glow)}
+.btn-ghost{padding:16px 36px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:12px;font-family:var(--font);font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-ghost:hover{border-color:var(--border-light);background:var(--surface)}
+.hero-proof{margin-top:48px;font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:.5px}
+.hero-proof strong{color:var(--text2)}
+
+/* BUILDER SECTION */
+.builder-section{padding:80px 24px;max-width:1100px;margin:0 auto}
+.builder-section h2{font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-1.5px;text-align:center;margin-bottom:8px}
+.builder-section .sub{text-align:center;color:var(--text2);font-size:15px;margin-bottom:48px}
+
+/* BUILDER APP */
+.builder{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.builder-top{display:flex;gap:0;border-bottom:1px solid var(--border)}
+.builder-sidebar{width:280px;padding:24px;border-right:1px solid var(--border);flex-shrink:0}
+.builder-canvas{flex:1;padding:24px;min-height:500px;background:var(--bg)}
+@media(max-width:768px){.builder-top{flex-direction:column}.builder-sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border)}}
+
+/* Sidebar fields */
+.sb-title{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.sb-field{margin-bottom:16px}
+.sb-field label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:4px}
+.sb-field input,.sb-field select,.sb-field textarea{width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border .2s}
+.sb-field input:focus,.sb-field select:focus,.sb-field textarea:focus{border-color:var(--orange)}
+.sb-field input[type="color"]{height:36px;padding:2px 4px;cursor:pointer}
+.sb-color-row{display:flex;gap:8px}
+.sb-color-row .sb-field{flex:1}
+
+/* Industry presets */
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.preset{font-family:var(--mono);font-size:10px;padding:6px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:all .2s;color:var(--text2)}
+.preset:hover{border-color:var(--border-light);color:var(--text)}
+.preset.active{background:var(--orange-dim);border-color:var(--orange);color:var(--orange)}
+
+/* Canvas preview */
+.preview-frame{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;min-height:400px;transition:all .3s}
+.preview-header{text-align:center;padding-bottom:24px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.preview-logo{font-size:20px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
+.preview-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.preview-desc{font-size:12px;color:var(--text2)}
+.preview-questions{display:flex;flex-direction:column;gap:12px}
+.preview-q{padding:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:8px}
+.preview-q-label{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px}
+.preview-q-input{width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:6px;color:var(--text3);font-family:var(--font);font-size:12px}
+
+/* GENERATE */
+.gen-bar{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);background:var(--surface)}
+.gen-btn{padding:12px 32px;background:var(--orange);color:var(--bg);border:none;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:800;cursor:pointer;transition:all .2s}
+.gen-btn:hover{background:var(--orange-light)}
+.gen-info{font-family:var(--mono);font-size:10px;color:var(--text3)}
+
+/* OUTPUT MODAL */
+.output-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.output-overlay.open{display:flex}
+.output-modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:600px;width:100%;max-height:80vh;overflow-y:auto}
+.output-modal h3{font-size:20px;font-weight:900;margin-bottom:16px}
+.output-actions{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.output-btn{padding:12px 24px;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.output-btn.primary{background:var(--orange);color:var(--bg)}
+.output-btn.ghost{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.code-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px;margin:16px 0;font-family:var(--mono);font-size:11px;color:var(--text2);overflow-x:auto;max-height:300px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+.copied{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--bg);padding:8px 20px;border-radius:8px;font-size:13px;font-weight:700;z-index:300;display:none}
+
+/* FEATURES */
+.features{padding:80px 24px;max-width:1000px;margin:0 auto}
+.features h2{font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-1.5px;text-align:center;margin-bottom:48px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .2s}
+.feat:hover{border-color:var(--border-light);transform:translateY(-2px)}
+.feat-icon{font-size:28px;margin-bottom:12px}
+.feat-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* PRICING */
+.pricing{padding:80px 24px;text-align:center}
+.pricing h2{font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-1.5px;margin-bottom:8px}
+.pricing .sub{color:var(--text2);font-size:15px;margin-bottom:48px}
+.price-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;flex:1;min-width:260px;max-width:300px;text-align:left;transition:all .2s}
+.price-card.featured{border-color:var(--orange);position:relative}
+.price-card.featured::before{content:'POPULAR';position:absolute;top:-10px;left:24px;font-family:var(--mono);font-size:9px;letter-spacing:1px;background:var(--orange);color:var(--bg);padding:3px 10px;border-radius:4px;font-weight:700}
+.price-name{font-size:14px;font-weight:700;margin-bottom:8px}
+.price-amount{font-size:36px;font-weight:900;letter-spacing:-1.5px;margin-bottom:4px}
+.price-amount span{font-size:14px;font-weight:400;color:var(--text2)}
+.price-desc{font-size:12px;color:var(--text3);margin-bottom:20px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.price-features li{font-size:13px;color:var(--text2);padding-left:20px;position:relative}
+.price-features li::before{content:'✓';position:absolute;left:0;color:var(--orange);font-weight:700}
+.price-btn{width:100%;padding:12px;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.price-btn.primary{background:var(--orange);color:var(--bg)}
+.price-btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+
+/* FOOTER */
+footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);font-size:12px;color:var(--text3)}
+footer a{color:var(--orange);text-decoration:none}
+
+/* UTILS */
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Brief<span>Kit</span></div>
+  <div class="nav-links">
+    <a href="#builder">Builder</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#builder" class="nav-cta">Build Free →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">✦ Free tool by Sonder Sites</div>
+  <h1>Client onboarding<br>in <em>60 seconds</em></h1>
+  <p>Generate beautiful, password-protected client questionnaires. Branded to your business. No code. No login. Just paste your company name and go.</p>
+  <div class="hero-actions">
+    <a href="#builder" class="btn-primary">Build Your Brief →</a>
+    <a href="#features" class="btn-ghost">See How It Works</a>
+  </div>
+  <div class="hero-proof">Built for agencies, freelancers & service businesses &middot; <strong>100% free</strong></div>
+</section>
+
+<!-- BUILDER -->
+<section class="builder-section" id="builder">
+  <h2>Build your questionnaire</h2>
+  <div class="sub">Pick your industry, customise the questions, download a ready-to-send page.</div>
+
+  <div class="builder">
+    <div class="builder-top">
+      <div class="builder-sidebar">
+        <div class="sb-title">Industry</div>
+        <div class="presets" id="presets"></div>
+
+        <div class="sb-title">Your Brand</div>
+        <div class="sb-field"><label>Company Name</label><input type="text" id="b-company" placeholder="e.g. Sonder Sites" oninput="updatePreview()"></div>
+        <div class="sb-color-row">
+          <div class="sb-field"><label>Accent</label><input type="color" id="b-accent" value="#f97316" oninput="updatePreview()"></div>
+          <div class="sb-field"><label>Background</label><input type="color" id="b-bg" value="#09090b" oninput="updatePreview()"></div>
+        </div>
+        <div class="sb-field"><label>Password (optional)</label><input type="text" id="b-password" placeholder="Leave blank for no password"></div>
+        <div class="sb-field"><label>Your Email (responses sent here)</label><input type="email" id="b-email" placeholder="you@company.com"></div>
+
+        <div class="sb-title" style="margin-top:20px">Custom Questions</div>
+        <div class="sb-field"><label>Add/edit questions (one per line)</label><textarea id="b-questions" rows="6" oninput="updatePreview()" style="min-height:120px"></textarea></div>
+      </div>
+      <div class="builder-canvas">
+        <div class="preview-frame" id="preview"></div>
+      </div>
+    </div>
+    <div class="gen-bar">
+      <div class="gen-info">Generates a single HTML file. Host anywhere.</div>
+      <button class="gen-btn" onclick="generate()">⚡ Generate & Download</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <h2>Why agencies love BriefKit</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">⚡</div><div class="feat-title">60-second setup</div><div class="feat-desc">Pick your industry, paste your name, hit generate. No account, no config, no code.</div></div>
+    <div class="feat"><div class="feat-icon">🎨</div><div class="feat-title">Branded to you</div><div class="feat-desc">Your colours, your company name, your questions. Looks like you hired a designer.</div></div>
+    <div class="feat"><div class="feat-icon">🔒</div><div class="feat-title">Password protected</div><div class="feat-desc">Optional password gate. Only your client can see it. Professional and secure.</div></div>
+    <div class="feat"><div class="feat-icon">📱</div><div class="feat-title">Works everywhere</div><div class="feat-desc">Responsive on mobile, tablet, desktop. Send the link, they fill it out on their phone.</div></div>
+    <div class="feat"><div class="feat-icon">📧</div><div class="feat-title">Email responses</div><div class="feat-desc">Answers emailed straight to you. No dashboard to check. No login to remember.</div></div>
+    <div class="feat"><div class="feat-icon">🚀</div><div class="feat-title">Host anywhere</div><div class="feat-desc">Single HTML file. Drop it on Vercel, Netlify, your own server. Works out of the box.</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <h2>Simple pricing</h2>
+  <div class="sub">Free forever for basic use. Upgrade when you need more.</div>
+  <div class="price-cards">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0</div>
+      <div class="price-desc">Perfect for getting started</div>
+      <ul class="price-features">
+        <li>3 questionnaires per month</li>
+        <li>Industry templates</li>
+        <li>Custom colours</li>
+        <li>Password protection</li>
+        <li>Download HTML file</li>
+      </ul>
+      <button class="price-btn ghost" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Start Free</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$29<span>/mo</span></div>
+      <div class="price-desc">For agencies doing regular onboarding</div>
+      <ul class="price-features">
+        <li>Unlimited questionnaires</li>
+        <li>Email delivery built-in</li>
+        <li>Custom domain hosting</li>
+        <li>Response dashboard</li>
+        <li>File upload questions</li>
+        <li>Remove BriefKit branding</li>
+      </ul>
+      <button class="price-btn primary">Coming Soon</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Agency</div>
+      <div class="price-amount">$79<span>/mo</span></div>
+      <div class="price-desc">White-label for your agency</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>White-label (your brand only)</li>
+        <li>Client portal</li>
+        <li>CRM integrations</li>
+        <li>Priority support</li>
+        <li>API access</li>
+      </ul>
+      <button class="price-btn ghost">Coming Soon</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>BriefKit by <a href="https://sondersites.com">Sonder Sites</a> &middot; Built in Australia 🇦🇺</p>
+</footer>
+
+<div class="copied" id="copied-toast">✓ Copied to clipboard</div>
+
+<!-- OUTPUT MODAL -->
+<div class="output-overlay" id="output-modal">
+  <div class="output-modal">
+    <h3>⚡ Your questionnaire is ready</h3>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:16px">Download the HTML file and host it anywhere (Vercel, Netlify, your own server). Send the link to your client.</p>
+    <div class="code-block" id="output-code"></div>
+    <div class="output-actions">
+      <button class="output-btn primary" onclick="downloadHTML()">Download HTML File</button>
+      <button class="output-btn ghost" onclick="copyCode()">Copy Code</button>
+      <button class="output-btn ghost" onclick="closeOutput()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════ INDUSTRY PRESETS ═══════════
+const PRESETS = {
+  'Web Agency': ['What is your business name and website URL?','Describe your business in 2-3 sentences','What are the main goals for this project?','Who is your target audience?','Share 3-5 websites you love the look of','What features do you need? (e.g. ecommerce, blog, booking)','Do you have brand guidelines? (logo, colours, fonts)','What is your budget range?','When would you like to launch?','Who is the decision maker for approvals?'],
+  'Branding': ['What is your company name and industry?','Describe your brand personality in 3 words','Who are your top 3 competitors?','Who is your ideal customer?','Share brands you admire (any industry)','Do you have existing brand assets? (logo, colours)','What emotions should your brand evoke?','Where will your brand appear? (web, print, packaging)','What is your budget for this project?','What is your timeline?'],
+  'Construction': ['Job/Project name','Client / Head contractor','Project manager assigned','Estimated contract value','Project start date','Scope of works summary','Key risks or concerns','Special requirements (safety, heritage, environmental)','Payment terms and retention','Desired completion date'],
+  'Marketing': ['What is your business and what do you sell?','Who is your target customer? (demographics, pain points)','What marketing are you currently doing?','What is working? What is not?','What are your top 3 business goals this quarter?','What is your monthly marketing budget?','Do you have brand guidelines we should follow?','Who are your main competitors?','What platforms are most important? (social, email, ads, SEO)','What does success look like in 6 months?'],
+  'Photography': ['What type of shoot is this? (portrait, product, event, brand)','Date and location preferences','How many final edited images do you need?','Will you need prints, albums, or digital only?','Share examples of photography styles you love','Do you need hair/makeup/styling?','Who will be in the shoot?','Where will these photos be used? (web, social, print)','What is your budget?','Any specific shots or concepts you have in mind?'],
+  'Consulting': ['What is your business and industry?','How many employees?','What is the core challenge you need help with?','What have you tried so far to solve it?','What does your ideal outcome look like?','What is your timeline for results?','Who are the key stakeholders?','What is your budget for this engagement?','How do you prefer to communicate? (email, calls, Slack)','Is there anything else we should know?'],
+  'Trades': ['Job type and description','Site address','Access details and site conditions','Scope of works required','Preferred start date','Budget or quote expected?','Do you have plans or drawings?','Any specific materials or brands required?','Who is the site contact?','Special requirements (permits, after-hours, safety)'],
+  'Ecommerce': ['What is your store name and URL?','What platform are you on? (Shopify, WooCommerce, etc)','How many products/SKUs?','Do products have variants? (size, colour, etc)','What are your biggest pain points right now?','Average monthly revenue?','What integrations do you need? (email, inventory, accounting)','Who manages the store day-to-day?','What is your budget for this project?','What does success look like in 12 months?']
+};
+
+let currentPreset = 'Web Agency';
+let generatedHTML = '';
+
+// Render presets
+const presetsEl = document.getElementById('presets');
+Object.keys(PRESETS).forEach(name => {
+  const el = document.createElement('div');
+  el.className = 'preset' + (name === currentPreset ? ' active' : '');
+  el.textContent = name;
+  el.onclick = () => selectPreset(name);
+  presetsEl.appendChild(el);
+});
+
+function selectPreset(name) {
+  currentPreset = name;
+  document.querySelectorAll('.preset').forEach(p => p.classList.toggle('active', p.textContent === name));
+  document.getElementById('b-questions').value = PRESETS[name].join('\n');
+  updatePreview();
+}
+
+// Init
+selectPreset('Web Agency');
+
+function updatePreview() {
+  const company = document.getElementById('b-company').value || 'Your Company';
+  const accent = document.getElementById('b-accent').value;
+  const bg = document.getElementById('b-bg').value;
+  const questions = document.getElementById('b-questions').value.split('\n').filter(q => q.trim());
+
+  const preview = document.getElementById('preview');
+  preview.style.background = bg;
+  preview.style.borderColor = accent + '22';
+
+  let qHTML = questions.slice(0, 6).map(q =>
+    `<div class="preview-q"><div class="preview-q-label" style="color:${accent}">${q}</div><div class="preview-q-input" style="border-color:${accent}22">Client types here...</div></div>`
+  ).join('');
+  if (questions.length > 6) qHTML += `<div style="text-align:center;font-size:11px;color:var(--text3);padding:8px">+ ${questions.length - 6} more questions</div>`;
+
+  preview.innerHTML = `
+    <div class="preview-header" style="border-color:${accent}22">
+      <div class="preview-logo" style="color:${accent}">${company}</div>
+      <div class="preview-title">Project Kickoff Questionnaire</div>
+      <div class="preview-desc">Help us understand your vision and requirements</div>
+    </div>
+    <div class="preview-questions">${qHTML || '<div style="color:var(--text3);text-align:center;padding:20px;font-size:13px">Add questions in the sidebar</div>'}</div>
+  `;
+}
+
+// ═══════════ GENERATE ═══════════
+function generate() {
+  const company = document.getElementById('b-company').value || 'Your Company';
+  const accent = document.getElementById('b-accent').value;
+  const bg = document.getElementById('b-bg').value;
+  const password = document.getElementById('b-password').value;
+  const email = document.getElementById('b-email').value;
+  const questions = document.getElementById('b-questions').value.split('\n').filter(q => q.trim());
+
+  if (!questions.length) { alert('Add at least one question!'); return; }
+
+  // Generate light text colour from bg
+  const bgR = parseInt(bg.slice(1,3),16), bgG = parseInt(bg.slice(3,5),16), bgB = parseInt(bg.slice(5,7),16);
+  const isDark = (bgR*0.299 + bgG*0.587 + bgB*0.114) < 128;
+  const textColor = isDark ? '#fafafa' : '#09090b';
+  const text2Color = isDark ? '#a1a1aa' : '#52525b';
+  const surfaceColor = isDark ? lighten(bg, 8) : darken(bg, 5);
+  const borderColor = isDark ? lighten(bg, 15) : darken(bg, 12);
+
+  const questionsHTML = questions.map((q, i) => `
+      <div class="field">
+        <label>${escapeHTML(q)} ${i < 3 ? '<span style="color:'+accent+'">*</span>' : ''}</label>
+        ${q.toLowerCase().includes('describe') || q.toLowerCase().includes('tell us') || q.toLowerCase().includes('share') || q.toLowerCase().includes('anything') || q.length > 60
+          ? '<textarea name="q'+i+'" '+(i<3?'required ':'')+' placeholder="Type your answer..."></textarea>'
+          : '<input type="text" name="q'+i+'" '+(i<3?'required ':'')+' placeholder="Type your answer...">'}
+      </div>`).join('\n');
+
+  const passwordGate = password ? `
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-logo" style="color:${accent}">${escapeHTML(company)}</div>
+      <h2>Project Questionnaire</h2>
+      <p>Enter the password provided by ${escapeHTML(company)} to continue.</p>
+      <input type="password" class="gate-input" id="gate-pass" placeholder="Password">
+      <button class="gate-btn" style="background:${accent}" onclick="if(document.getElementById('gate-pass').value==='${escapeHTML(password)}'){document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block'}else{document.getElementById('gate-err').style.display='block'}">Continue</button>
+      <div id="gate-err" style="color:#ef4444;font-size:12px;margin-top:8px;display:none">Incorrect password</div>
+    </div>
+  </div>` : '';
+
+  generatedHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>${escapeHTML(company)} | Project Questionnaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:${bg};color:${textColor};-webkit-font-smoothing:antialiased;min-height:100vh}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-card{background:${surfaceColor};border:1px solid ${borderColor};border-radius:16px;padding:48px;max-width:420px;width:100%;text-align:center}
+.gate-logo{font-size:22px;font-weight:900;margin-bottom:24px}
+.gate-card h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.gate-card p{font-size:14px;color:${text2Color};margin-bottom:24px}
+.gate-input,.gate-btn{width:100%;padding:14px 16px;border-radius:10px;font-family:inherit;font-size:14px;outline:none}
+.gate-input{background:${bg};border:1px solid ${borderColor};color:${textColor};text-align:center;margin-bottom:12px}
+.gate-btn{background:${accent};color:${isDark?bg:textColor};border:none;font-weight:700;cursor:pointer}
+.app{${password?'display:none;':''}max-width:680px;margin:0 auto;padding:32px 24px 100px}
+.header{text-align:center;padding:48px 0 32px;border-bottom:1px solid ${borderColor};margin-bottom:32px}
+.header .logo{font-size:20px;font-weight:900;color:${accent};margin-bottom:16px}
+.header h1{font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:8px}
+.header p{font-size:14px;color:${text2Color}}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:${text2Color}}
+.field input,.field textarea{width:100%;padding:14px 16px;background:${surfaceColor};border:1px solid ${borderColor};border-radius:10px;color:${textColor};font-family:inherit;font-size:14px;outline:none;transition:border .2s}
+.field input:focus,.field textarea:focus{border-color:${accent}}
+.field textarea{min-height:100px;resize:vertical}
+.submit-btn{width:100%;padding:16px;background:${accent};color:${isDark?bg:textColor};border:none;border-radius:12px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:20px}
+.success{display:none;text-align:center;padding:80px 24px}
+.success h2{font-size:28px;font-weight:900;margin:16px 0 8px}
+.success p{color:${text2Color};font-size:14px}
+.footer{text-align:center;padding:24px;font-size:11px;color:${text2Color}}
+.footer a{color:${accent};text-decoration:none}
+</style>
+</head>
+<body>
+${passwordGate}
+<div class="app" id="app">
+  <div class="header">
+    <div class="logo">${escapeHTML(company)}</div>
+    <h1>Project Questionnaire</h1>
+    <p>Help us understand your requirements so we can deliver the best result.</p>
+  </div>
+  <form id="form" onsubmit="submitForm(event)">
+${questionsHTML}
+    <button type="submit" class="submit-btn">Submit Questionnaire</button>
+  </form>
+</div>
+<div class="success" id="success">
+  <div style="font-size:48px">🎉</div>
+  <h2>Thank you!</h2>
+  <p>We've received your answers and will be in touch soon.</p>
+</div>
+<div class="footer">Powered by <a href="https://briefkit.sondersites.com" target="_blank">BriefKit</a></div>
+<script>
+async function submitForm(e){
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(document.getElementById('form')));
+  ${email ? `try{await fetch('https://briefkit.sondersites.com/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:'${escapeHTML(email)}',company:'${escapeHTML(company)}',data:d})})}catch(e){}` : '// No email configured'}
+  document.getElementById('app').style.display='none';
+  document.getElementById('success').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>`;
+
+  document.getElementById('output-code').textContent = generatedHTML;
+  document.getElementById('output-modal').classList.add('open');
+}
+
+function downloadHTML() {
+  const company = document.getElementById('b-company').value || 'questionnaire';
+  const blob = new Blob([generatedHTML], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = company.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-questionnaire.html';
+  a.click();
+}
+
+function copyCode() {
+  navigator.clipboard.writeText(generatedHTML);
+  const toast = document.getElementById('copied-toast');
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 2000);
+}
+
+function closeOutput() { document.getElementById('output-modal').classList.remove('open'); }
+
+// Helpers
+function escapeHTML(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function lighten(hex, pct) {
+  let r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  r = Math.min(255, r + Math.round(255 * pct/100));
+  g = Math.min(255, g + Math.round(255 * pct/100));
+  b = Math.min(255, b + Math.round(255 * pct/100));
+  return '#' + [r,g,b].map(c => c.toString(16).padStart(2,'0')).join('');
+}
+function darken(hex, pct) {
+  let r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  r = Math.max(0, r - Math.round(255 * pct/100));
+  g = Math.max(0, g - Math.round(255 * pct/100));
+  b = Math.max(0, b - Math.round(255 * pct/100));
+  return '#' + [r,g,b].map(c => c.toString(16).padStart(2,'0')).join('');
+}
+</script>
+</body>
+</html>
